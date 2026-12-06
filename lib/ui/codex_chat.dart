@@ -14,10 +14,21 @@ class _CodexListApi extends DshApi {
   final DshApi base;
   _CodexListApi(this.base) : super(base.prefs);
   @override
-  Future<ApiResult> api(
-    String method, [
-    Map<String, dynamic> body = const {},
-  ]) => base.api('codex.chat', {'action': 'list'});
+  Future<ApiResult> api(String method, [Map<String, dynamic> body = const {}]) {
+    final action = const {
+      'session.list': 'list',
+      'session.rename': 'rename',
+      'session.archive': 'archive',
+    }[method];
+    if (action == null)
+      return Future.value(const ApiResult(ok: false, errorMessage: '不支持此操作'));
+    return base.api('codex.chat', {
+      'action': action,
+      if (body.containsKey('sessionId')) 'id': body['sessionId'],
+      if (body.containsKey('title')) 'title': body['title'],
+      if (body.containsKey('archived')) 'archived': body['archived'],
+    });
+  }
 }
 
 class CodexSessions extends StatefulWidget {
@@ -147,14 +158,26 @@ class _ChatState extends State<_Chat> {
                       itemCount: messages!.length,
                       itemBuilder: (context, index) {
                         final m = messages![messages!.length - 1 - index];
+                        final isUser = m['user'] == true;
                         return Align(
-                          alignment: m['user'] == true
+                          alignment: isUser
                               ? Alignment.centerRight
                               : Alignment.centerLeft,
                           child: Card(
+                            color: isUser ? c.userBubble : c.cardSolid,
+                            surfaceTintColor: Colors.transparent,
                             child: Padding(
                               padding: const EdgeInsets.all(12),
-                              child: DshMarkdown(m['text'] as String, c: c),
+                              child: isUser
+                                  ? SelectableText(
+                                      m['text'] as String,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 13.5,
+                                        height: 1.45,
+                                      ),
+                                    )
+                                  : DshMarkdown(m['text'] as String, c: c),
                             ),
                           ),
                         );

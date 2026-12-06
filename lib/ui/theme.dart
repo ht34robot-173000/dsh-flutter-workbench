@@ -24,6 +24,7 @@ class DshColors {
   /// 暗色也是纯黑，亮色是 #F9F9F9（比 winBg 的 #F3F3F3 更亮一点）。
   /// 这两个值都直接从 Kotlin 的 `MicaBackdrop.DARK_MICA / LIGHT_MICA` 抄的。
   Color get micaBg => isDark ? const Color(0xFF000000) : const Color(0xFFF9F9F9);
+  Color get userBubble => isDark ? const Color(0xFF345E86) : const Color(0xFF3977AF);
   Color get cardSolid => isDark ? const Color(0xFF1A1A1A) : const Color(0xFFFFFFFF);
   Color get cardBg => isDark ? const Color(0xFF141414) : const Color(0xADFFFFFF);
 

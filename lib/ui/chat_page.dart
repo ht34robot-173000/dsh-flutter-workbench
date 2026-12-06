@@ -959,13 +959,7 @@ class _ChatPageState extends State<ChatPage> {
                  * 用户消息用淡主色（和「新会话」行同款），
                  * 助手消息用实心卡片色 —— 两种一眼可分。
                  */
-                color: isUser
-                    ? (widget.dark
-                          ? const Color(0x3D60A5FA)
-                          : const Color(0x26005FB8))
-                    : (widget.dark
-                          ? const Color(0xFF161616)
-                          : const Color(0xFFFFFFFF)),
+                color: isUser ? c.userBubble : c.cardSolid,
                 borderRadius: BorderRadius.only(
                   topLeft: const Radius.circular(10),
                   topRight: const Radius.circular(10),
@@ -1013,7 +1007,7 @@ class _ChatPageState extends State<ChatPage> {
                       style: TextStyle(
                         fontSize: 13.5,
                         height: 1.45,
-                        color: c.textPrimary,
+                        color: Colors.white,
                       ),
                     )
                   else

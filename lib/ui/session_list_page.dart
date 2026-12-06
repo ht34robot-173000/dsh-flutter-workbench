@@ -440,7 +440,7 @@ class _SessionListPageState extends State<SessionListPage> {
       child: InkWell(
         borderRadius: BorderRadius.circular(8),
         // 长按：重命名 / 归档（已归档的给「取消归档」）
-        onLongPress: widget.store == null ? () => _showSessionActions(c, s) : null,
+        onLongPress: () => _showSessionActions(c, s),
         onTap: () {
           if (widget.onOpenSession != null) {
             widget.onOpenSession!(s);
