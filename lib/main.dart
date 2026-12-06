@@ -28,6 +28,7 @@ import 'ui/theme.dart';
 import 'ui/theme_reveal.dart';
 import 'ui/theme_toggle.dart';
 import 'ui/workbench_shell.dart';
+import 'ui/codex_chat.dart';
 
 /// 迁移进度 —— 打印在「我的」页上，随时能看出这个版本到哪一步了。
 enum MigrationStage {
@@ -391,6 +392,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   int _tab = 0;
+  bool _codex = false;
 
   /// SSE 长连接：全 App 共用一个。
   ///
@@ -455,7 +457,7 @@ class _HomePageState extends State<HomePage> {
        * 代价：两页都会建一次。这里无所谓 —— 「我的」页是纯静态的，
        * 会话列表的数据本来就要拉。
        */
-      body: IndexedStack(
+      body: Column(children: [if (ready && _tab == 0) SegmentedButton<bool>(segments: const [ButtonSegment(value:false,label:Text('DSH')),ButtonSegment(value:true,label:Text('Codex'))],selected:{_codex},onSelectionChanged:(v)=>setState(()=>_codex=v.first)),Expanded(child: ready && _tab == 0 && _codex ? CodexSessions(state.api) : IndexedStack(
         index: _tab,
         sizing: StackFit.expand,
         children: [
@@ -468,7 +470,7 @@ class _HomePageState extends State<HomePage> {
               : _NotReady(dark: dark),
           ProfilePage(api: state.api, dark: dark),
         ],
-      ),
+      ))]),
       ),
     );
   }

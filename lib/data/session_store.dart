@@ -21,10 +21,10 @@ import 'ds_api.dart';
 import 'session_data.dart';
 
 class SessionStore extends ChangeNotifier {
-  SessionStore._();
+  SessionStore();
 
   /// 全 App 一个实例。会话列表本来就只有一个来源。
-  static final SessionStore instance = SessionStore._();
+  static final SessionStore instance = SessionStore();
 
   SessionListData? data;
 

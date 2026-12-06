@@ -27,11 +27,13 @@ import 'theme.dart';
 class SessionListPage extends StatefulWidget {
   final DshApi api;
   final bool dark;
+  final SessionStore? store;
   final void Function(SessionItem)? onOpenSession;
 
   const SessionListPage({
     super.key,
     required this.api,
+    this.store,
     required this.dark,
     this.onOpenSession,
   });
@@ -45,7 +47,7 @@ class _SessionListPageState extends State<SessionListPage> {
   ///
   /// 这样即使这个页面被重建（切主题、切页签、返回再进），
   /// 也能立刻画出上次的列表：不转圈、不闪、滚动位置由 ListView 自己保住。
-  final _store = SessionStore.instance;
+  SessionStore get _store => widget.store ?? SessionStore.instance;
 
   /// 折叠的分组。Kotlin 版落盘到 prefs.expandedWorkspaces，
   /// 这里先放内存 —— 阶段②只要求列表能用，持久化下一阶段补。
@@ -438,7 +440,7 @@ class _SessionListPageState extends State<SessionListPage> {
       child: InkWell(
         borderRadius: BorderRadius.circular(8),
         // 长按：重命名 / 归档（已归档的给「取消归档」）
-        onLongPress: () => _showSessionActions(c, s),
+        onLongPress: widget.store == null ? () => _showSessionActions(c, s) : null,
         onTap: () {
           if (widget.onOpenSession != null) {
             widget.onOpenSession!(s);
